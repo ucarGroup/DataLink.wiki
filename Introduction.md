@@ -1,5 +1,5 @@
 # 架构模型介绍
-下面是对架构模型重点模块的概要介绍：<br>
+下面是对DataLink架构模型重点模块的概要介绍：<br>
 ## Manager
 * Manager是整个DataLink集群的大脑
 * Manager有三个核心功能
