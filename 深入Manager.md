@@ -29,12 +29,12 @@ Manager提供了若干HTTP接口用来为外提供服务，这些服务的调用
 ![]()
 # 参数说明
 下面对manager.properties的主要运行参数进行介绍
-* host.name  //主机名称
-* port  //提供的Reblance通信端口
-* http.port	//提供的Http服务端口
-* zookeeper.servers	//zk集群地址，格式：ip:port,ip:port,...
-* zookeeper.session.timeout.ms	//zk会话超时时间
-* zookeeper.connection.timeout.ms	//zk连接超时时间
-* zookeeper.root	//DataLink在zk上注册的根节点名称，默认为datalink，可自定义更改
-* group.min.session.timeout.ms	//Manager和Worker的会话超时时间，可配置的下限值，Worker传给Manager的值必须大于这个下限值
-* group.max.session.timeout.ms	//Manager和Worker的会话超时时间，可配置的上限值，Worker传给Manager的值必须小于这个上限值
+* host.name<br>  //主机名称
+* port<br>  //提供的Reblance通信端口
+* http.port<br>	//提供的Http服务端口
+* zookeeper.servers<br>	//zk集群地址，格式：ip:port,ip:port,...
+* zookeeper.session.timeout.ms<br>	//zk会话超时时间
+* zookeeper.connection.timeout.ms<br>	//zk连接超时时间
+* zookeeper.root<br>	//DataLink在zk上注册的根节点名称，默认为datalink，可自定义更改
+* group.min.session.timeout.ms<br>	//Manager和Worker的会话超时时间，可配置的下限值，Worker传给Manager的值必须大于这个下限值
+* group.max.session.timeout.ms<br>	//Manager和Worker的会话超时时间，可配置的上限值，Worker传给Manager的值必须小于这个上限值
