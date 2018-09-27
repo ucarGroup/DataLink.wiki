@@ -5,7 +5,6 @@ DataLink是一个满足各种异构数据源之间的实时增量同步，分布
 * 满足各种异构数据源之间的实时增量同步
 * 平台提供统一的基础设施（高可用、动态负载、同步任务管理、插件管理、监控报警、公用业务组件等等），让设计人员专注于同步插件开发，一次投入，长久受益
 * 吸收、整合业内经验，在架构模型、设计方法论、功能特性、可运维、易用性上进行全面的升级，在前瞻性和扩展性上下足功夫，满足未来5-10年内的各种同步需求
-* 打通增量同步和全量同步，实现两者的无缝对接，提供一站式、一键式的数据同步解决方案
 
 DataLink开发时间从2016年12月开始，第一版于2017年5月份上线，在神州优车集团服役到现在，基本上满足了公司所有业务线的同步需求。此次外部开源版本为去除内部依赖后的版本。
 #### 目前同步规模：
@@ -38,8 +37,8 @@ See the page for FAQ: [FAQ]()
 下载发布包：[download]()<br>
 maven依赖 ： 暂无
 # 相关开源
-阿里巴巴mysql数据库binlog的增量订阅&消费组件：http://github.com/alibaba/canal<br>
-阿里巴巴基于数据库增量日志解析的数据实时同步系统：https://github.com/alibaba/otter<br>
+canal：http://github.com/alibaba/canal<br>
+otter：https://github.com/alibaba/otter<br>
 Kafka-Connect：https://github.com/apache/kafka<br>
 DataBus：https://github.com/linkedin/databus
 # 问题反馈
