@@ -5,14 +5,14 @@ DataLink真正执行数据同步任务的是每一个具体的Task，由Task从�
 上图展示了Task进行一次数据同步的流程。
 
 #### 【类拥有关系】
-WorkerTaskContainer为Task的执行入口类，负责管理WorkerTaskReader和WorkerCombinedTaskWriter的生命周期；WorkerCombinedTaskWriter负责管理多个WorkerTaskWriter；WorkerTaskReader和WorkerTaskWriter分别管理TaskReader和TaskWriter的生命周期。
+* WorkerTaskContainer为Task的执行入口类，负责管理WorkerTaskReader和WorkerCombinedTaskWriter的生命周期；WorkerCombinedTaskWriter负责管理多个WorkerTaskWriter；WorkerTaskReader和WorkerTaskWriter分别管理TaskReader和TaskWriter的生命周期。
 #### 【Task同步流程】
-同步流程从WorkerTaskReader发起，由TaskReader从某个类型的数据源拉取数据，或者收到数据源推送的数据，然后将数据put到队列中，进行callback等待；WorkerCombinedTaskWriter负责从队列take数据，再分别存储到与它所管理的各个WorkerTaskWriter所共享的队列中，进行callback等待；然后，每个WorkerTaskWriter从队列中take数据，由各个TaskWriter根据数据的Record类型加载对应的Handler，等所有Handler处理完数据后，不论同步成功或失败都进行callback通知，结束所有队列的等待；最后，TaskReader进行判断，如果成功则执行commit，然后发起下一轮同步，如果失败则执行rollback，然后重试。<br>
+* 同步流程从WorkerTaskReader发起，由TaskReader从某个类型的数据源拉取数据，或者收到数据源推送的数据，然后将数据put到队列中，进行callback等待；WorkerCombinedTaskWriter负责从队列take数据，再分别存储到与它所管理的各个WorkerTaskWriter所共享的队列中，进行callback等待；然后，每个WorkerTaskWriter从队列中take数据，由各个TaskWriter根据数据的Record类型加载对应的Handler，等所有Handler处理完数据后，不论同步成功或失败都进行callback通知，结束所有队列的等待；最后，TaskReader进行判断，如果成功则执行commit，然后发起下一轮同步，如果失败则执行rollback，然后重试。<br>
 【注】在Task的Reader和Writer为一对多的情况下，除了第一个Writer用Reader直接传过来的RecordChunk，其他Writer要copy一份RecordChunk来用，而copyRecordChunk使用反射实现，比较耗费系统资源，所以，如果是数据量较大且性能要求较高的同步场景，不建议使用一对多。
 #### 【Task生命周期】
-> TargetState<br>
+* TargetState<br>
 Task的目标状态，包括STARTED和PAUSED两种，用于在在Manager端控制Task的运行状态。<br>
-> TaskStatus<br>
+* TaskStatus<br>
 Task的实际运行状态类，包括UNASSIGNED、PREPARING、RUNNING、PAUSED、FAILED五种状态以及executionId、generation、startTime、workerId等运行属性，会随Task的启动注册到ZK，用于监控Task的当前运行状态信息。<br>
 例，id=10的Task在ZK上的Status节点路径为“/datalink/tasks/10/status”，节点内容如下图所示：
 
