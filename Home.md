@@ -25,17 +25,11 @@ DataLink开发时间从2016年12月开始，第一版于2017年5月份上线，�
 * Zookeeper：Manager的高可用需要依赖于zookeeper，另外，Task会将运行时信息注册到zookeeper
 * Mysql：Datalink的运行需要依赖各种配置信息、以及在运行过程中会动态产生监控和统计数据，统一保存到Mysql中
 # QuickStart
-See the page for quick start: [QuickStart]()
-# 总体架构
-See the page for introduction: [总体架构](https://github.com/ucarGroup/DataLink/wiki/DataLink%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84)
-# 相关文档
-See the page for document: [文档]()
+See the page for quick start: [QuickStart](https://github.com/ucarGroup/DataLink/wiki/QuickStart)
+# 架构&文档
+See the page for introduction: [架构&文档](https://github.com/ucarGroup/DataLink/wiki/1.0_DataLink%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84)
 # 常见问题
-See the page for FAQ: [FAQ]()
-# 版本说明
-建议版本：2.0.0 (DataLink开源版本从内部演变而来，所以初始版本直接从2.x开始)<br>
-下载发布包：[download]()<br>
-maven依赖 ： 暂无
+See the page for FAQ: [FAQ](https://github.com/ucarGroup/DataLink/wiki/FAQ)
 # 相关开源
 canal：http://github.com/alibaba/canal<br>
 otter：https://github.com/alibaba/otter<br>
@@ -45,5 +39,4 @@ DataBus：https://github.com/linkedin/databus
 目前有关DataLink的问题交流方式有如下几种，欢迎各位加入进行技术讨论。<br>
 qq交流群： 758937055<br>
 邮件交流： 845219359@qq.com<br>
-新浪微博： sqqlala<br>
-报告issue：[issues]()
+报告issue：[issues](https://github.com/ucarGroup/DataLink/issues)
