@@ -7,5 +7,5 @@
 然后，针对mac 下终端访问文件出现“Permission Denied”，解决方案如下：<br>
 一个文件有3种权限，读、写、可执行，你这个文件没有可执行权限，需要加上可执行权限。<br>
 1. 终端下先 cd到该文件的目录下
-2. 执行命令sudo chmod a+x ./root
+2. 执行命令sudo chmod a+x ./root<br>
 这样就可以打开该文件了
