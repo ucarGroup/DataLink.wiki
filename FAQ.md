@@ -2,7 +2,7 @@
 ## 1.Mac终端下执行sh startup.sh脚本报错：
 /var/spool/cron/root: No such file or directory<br>
 /var/spool/cron/root: Permission denied<br><br>
-首先查看是否有目录/var/spool/cron，若有则直接用管理员权限创建root文件：sudo -s touch root，若没有该目录需要先创建。<br>
+首先查看是否存在目录/var/spool/cron，若存在则直接用管理员权限创建root文件：sudo -s touch root，若不存在该目录需要先创建。<br>
 
 然后，针对mac 下终端访问文件出现“Permission Denied”，解决方案如下：<br>
 一个文件有3种权限，读、写、可执行，你这个文件没有可执行权限，需要加上可执行权限。<br>
