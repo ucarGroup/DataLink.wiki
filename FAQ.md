@@ -9,3 +9,6 @@
 1. 终端下先 cd到该文件的目录下
 2. 执行命令sudo chmod a+x ./root<br>
 这样就可以打开该文件了
+
+## 2. 任务报错"com.alibaba.otter.canal.parse.exception.CanalParseExecption:can`t find start position for 1"
+该错误的原因，一般是因为mysqlreader里，指定的初始化日志时间比数据库binlog日志的开始时间还要早(或者是指定的position在binlog里找不到)
