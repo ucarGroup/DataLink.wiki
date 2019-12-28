@@ -12,3 +12,6 @@
 
 ## 2. 任务报错"com.alibaba.otter.canal.parse.exception.CanalParseExecption:can`t find start position for 1"
 该错误的原因，一般是因为mysqlreader里，指定的初始化日志时间比数据库binlog日志的开始时间还要早(或者是指定的position在binlog里找不到)
+
+## 3. 编译时报错，提示找不到SqlServer或oracle驱动包
+因每个人的网络环境有差异，不少同学会遇到无法从maven仓库下载sqljdbc4和ojdbc6驱动包的问题，遇到此问题，可从dl-biz工程下的lib目录下找到这两个包，然后install到本地，就可以正常编译了
